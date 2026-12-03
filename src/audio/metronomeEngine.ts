@@ -5,6 +5,8 @@ export class MetronomeEngine {
     // Tuning values for click
     private readonly clickLengthSeconds = 0.05
     private readonly clickFrequencyHz = 1000
+    private readonly clickPeakGain = 1
+    private readonly silentGain = 0.001
 
     // audioCtxt is either an AudioContext or a null, but it starts as null
     private audioCtxt: AudioContext | null = null
@@ -33,20 +35,28 @@ export class MetronomeEngine {
         // Retrieving stored audio context
         const ctx = this.getContext()
 
-        // Creating all necessary audio nodes
+        // "Wake up" suspended audio context before attempting to make noise
         ctx.resume()
-        const click = new OscillatorNode(ctx);
-        const gainNode = new GainNode(ctx);
-        const dest = ctx.destination
+        this.playClick(ctx, ctx.currentTime)
+    }
+
+    private playClick(ctx: AudioContext, time: number): void {
+        // Creating audio nodes 
+        const click = new OscillatorNode(ctx, { frequency: this.clickFrequencyHz })
+        const gainNode = new GainNode(ctx)
 
         // Wiring nodes as such, click -> gainNode -> dest
-        click.connect(gainNode);
-        gainNode.connect(dest);
+        click.connect(gainNode)
+        gainNode.connect(ctx.destination)
 
-        // Playing one, one second long click
-        const currentTime = ctx.currentTime
-        click.start(currentTime)
-        click.stop(currentTime + 1)
+        // Configuring gain node to start at full volume then exponentially decay
+        // to avoid audio "pop"
+        gainNode.gain.setValueAtTime(this.clickPeakGain, time)
+        gainNode.gain.exponentialRampToValueAtTime(this.silentGain, time + this.clickLengthSeconds)
+
+        // Starting then stopping the click for "clickLengthSeconds"
+        click.start(time)
+        click.stop(time + this.clickLengthSeconds)
     }
 
     public stop(){
