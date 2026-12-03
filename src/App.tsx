@@ -52,7 +52,7 @@ export default function App() {
   const [status, setStatus] = useState(false)
 
 function handleStartToggle(){
-  let met = new MetronomeEngine()
+  const met = new MetronomeEngine()
   met.start()
   setStatus(prev => !prev)
   }
