@@ -31,13 +31,21 @@ export class MetronomeEngine {
         return this.audioCtxt
     }
 
-    public start(){
+    public start(): void{
+        // If the metronome is already running, return early
+        if(this.playing){
+            return
+        }
+        
         // Retrieving stored audio context
         const ctx = this.getContext()
-
         // "Wake up" suspended audio context before attempting to make noise
         ctx.resume()
-        this.playClick(ctx, ctx.currentTime)
+
+        // Update met state, then call scheduler to begin playing clicks
+        this.playing = true
+        this.nextNoteTime = ctx.currentTime
+        this.scheduler(ctx)
     }
 
     private playClick(ctx: AudioContext, time: number): void {
@@ -63,8 +71,19 @@ export class MetronomeEngine {
 
     }
 
-    private scheduler(){
-        
+    private scheduler(ctx: AudioContext): void {
+        // How far ahead we look to schedule clicks
+        const scheduleUntil = ctx.currentTime + this.lookaheadSeconds
+
+        // Is the next click due before end of window?
+        while (this.nextNoteTime < scheduleUntil) {
+            // Schedule click and advance next expected click time
+            this.playClick(ctx, this.nextNoteTime)
+            this.nextNoteTime += 60 / this.tempo
+        }
+
+        // Set timer to run scheduler again in "schedulerIntervalMs" milliseconds
+        this.timerId = setTimeout(() => this.scheduler(ctx), this.schedulerIntervalMs)
     }
 
 }
