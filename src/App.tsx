@@ -1,5 +1,6 @@
 import { useState } from 'react' 
 import './App.css'
+import { MetronomeEngine } from './audio/metronomeEngine'
 
 // Strictly defining props types for components
 type SliderProps = {
@@ -15,6 +16,7 @@ type StartButtonProps = {
   on : boolean
   onToggle: () => void
 }
+
 
 // Component to display current tempo
 function TempoDisplay({tempo} : TempoDisplayProps) {
@@ -48,6 +50,12 @@ export default function App() {
   // Defining state variable tempo and function to update it settempo (default value 80)
   const [tempo, setTempo] = useState(80)
   const [status, setStatus] = useState(false)
+
+function handleStartToggle(){
+  let met = new MetronomeEngine()
+  met.start()
+  setStatus(prev => !prev)
+  }
   
   // Rendering complete app
   return (
@@ -55,7 +63,7 @@ export default function App() {
       <h1>Click</h1>
       <TempoDisplay tempo={tempo}/>
       <Slider tempo={tempo} onTempoChange={setTempo}/>
-      <StartButton on={status} onToggle={() => setStatus(prev => !prev)}/>
+      <StartButton on={status} onToggle={handleStartToggle}/>
     </div>
   )
 }
