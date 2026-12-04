@@ -31,7 +31,7 @@ function TempoDisplay({tempo} : TempoDisplayProps) {
 function Slider({ tempo, onTempoChange } : SliderProps) {
   return(
     <div className="slidercontainer">
-      <input type="range" min="40" max="300" 
+      <input type="range" min={MetronomeEngine.MIN_TEMPO} max={MetronomeEngine.MAX_TEMPO} 
       value={tempo} className="slider" id="metSlider" 
       onChange={(e) => onTempoChange(Number(e.target.value))}/>
     </div>
@@ -48,7 +48,7 @@ function StartButton({ on, onToggle } : StartButtonProps) {
 
 export default function App() {
   // Defining state variable tempo and function to update it settempo (default value 80)
-  const [tempo, setTempo] = useState(80)
+  const [tempo, setTempo] = useState(MetronomeEngine.DEFAULT_TEMPO)
   const [status, setStatus] = useState(false)
 
 function handleStartToggle(){
