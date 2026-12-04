@@ -1,22 +1,21 @@
-import { useState } from 'react' 
+import { useRef, useState } from 'react' 
 import './App.css'
 import { MetronomeEngine } from './audio/metronomeEngine'
 
 // Strictly defining props types for components
 type SliderProps = {
-  tempo : number
-  onTempoChange: (bpm : number) => void
+  tempo : number;
+  onTempoChange: (bpm : number) => void;
 }
 
 type TempoDisplayProps = {
-  tempo : number
+  tempo : number;
 }
 
 type StartButtonProps = {
-  on : boolean
-  onToggle: () => void
+  on : boolean;
+  onToggle: () => void;
 }
-
 
 // Component to display current tempo
 function TempoDisplay({tempo} : TempoDisplayProps) {
@@ -48,13 +47,40 @@ function StartButton({ on, onToggle } : StartButtonProps) {
 
 export default function App() {
   // Defining state variable tempo and function to update it settempo (default value 80)
-  const [tempo, setTempo] = useState(MetronomeEngine.DEFAULT_TEMPO)
-  const [status, setStatus] = useState(false)
+  const [tempo, setTempo] = useState(MetronomeEngine.DEFAULT_TEMPO);
+  const [status, setStatus] = useState(false);
+  
+  // Defining ref for metronome engine. Altering ref doesn't cause re-render, which is why we use
+  // a ref and not a state
+  const engineRef = useRef<MetronomeEngine | null>(null);
 
-function handleStartToggle(){
-  const met = new MetronomeEngine()
-  met.start()
-  setStatus(prev => !prev)
+  function getEngine(): MetronomeEngine {
+    // If the ref has not been populated with an engine, create it, then return it
+    if(engineRef.current === null){
+      engineRef.current = new MetronomeEngine(tempo);
+    }
+    return engineRef.current;
+  }
+
+  function handleStartToggle(){
+    // Retrieve engine, then stop or start based on its status, then update status
+    const met = getEngine();
+    if (met.isPlaying){
+      met.stop();
+    }
+    else{
+      met.start();
+    }
+    setStatus(met.isPlaying);
+  }
+
+  function handleTempoChange(newBpm: number){
+    // Update react state with newBPM
+    setTempo(newBpm);
+    
+    // Update engine state with newBPM
+    const met = getEngine();
+    met.setTempo(newBpm);
   }
   
   // Rendering complete app
@@ -62,7 +88,7 @@ function handleStartToggle(){
     <div>
       <h1>Click</h1>
       <TempoDisplay tempo={tempo}/>
-      <Slider tempo={tempo} onTempoChange={setTempo}/>
+      <Slider tempo={tempo} onTempoChange={handleTempoChange}/>
       <StartButton on={status} onToggle={handleStartToggle}/>
     </div>
   )
