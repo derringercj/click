@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react' 
+import { useEffect, useRef, useState } from 'react' 
 import './App.css'
 import { MetronomeEngine } from './audio/metronomeEngine'
 
@@ -53,6 +53,12 @@ export default function App() {
   // Defining ref for metronome engine. Altering ref doesn't cause re-render, which is why we use
   // a ref and not a state
   const engineRef = useRef<MetronomeEngine | null>(null);
+
+  useEffect(() => {
+    return () => {
+      engineRef.current?.dispose();
+    };
+  }, []);
 
   function getEngine(): MetronomeEngine {
     // If the ref has not been populated with an engine, create it, then return it

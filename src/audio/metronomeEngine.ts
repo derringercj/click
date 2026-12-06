@@ -91,7 +91,7 @@ export class MetronomeEngine {
         this.timerId = null;
     }
 
-    // Lookahead scheduler to scheduler upcoming clicks for the metronome to play
+    // Lookahead scheduler to schedule upcoming clicks for the metronome to play
     private scheduler(ctx: AudioContext): void {
         // How far ahead we look to schedule clicks
         const scheduleUntil = ctx.currentTime + this.lookaheadSeconds;
@@ -118,6 +118,18 @@ export class MetronomeEngine {
 
     public get isPlaying(): boolean {
         return this.playing;
+    }
+
+    // Performing cleanup upon shutting down the engine
+    public dispose(): void {
+        // Stopping the click
+        this.stop();
+        
+        // Releasing the audio context resources and resetting it to null
+        if(this.audioCtxt !== null){
+            this.audioCtxt.close();
+        }
+        this.audioCtxt = null;
     }
 
 }
