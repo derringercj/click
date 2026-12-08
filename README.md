@@ -1,75 +1,18 @@
-# React + TypeScript + Vite
+# Click
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## About
+Click is a no-frills solution for musicians practicing at their computer in need of a solid metronome to reinforce positive timing habits.
 
-Currently, two official plugins are available:
+## Motivation
+Other web solutions for metronomes are riddled with ads, don't provide a robust enough feature set, or lock certain features behind a paywall. This application is meant to address that gap with a clean, simple interface that provides everything a musician could need from their timing solution. 
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Stack
+The application is written in React, with Vite as its build system. Typescript is used for the backend logic. The project is hosted as a static web app through Microsoft Azure.
 
-## React Compiler
+## Use
+Currently, the only feature implemented is the core metronome and interface to control it. Clicking the start button will start the metronome, and clicking the stop button will stop it. Adjusting the slider will modify the tempo the metronome is currently playing at.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Try it out here: https://happy-mud-08cd7dc1e.4.azurestaticapps.net/
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+## Future Work
+Features planned include an updated front-end, subdivions, time signatures, gap clicks, and presets for the various songs you may need to practice regularly.
