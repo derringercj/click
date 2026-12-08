@@ -12,5 +12,7 @@ The application is written in React, with Vite as its build system. Typescript i
 ## Use
 Currently, the only feature implemented is the core metronome and interface to control it. Clicking the start button will start the metronome, and clicking the stop button will stop it. Adjusting the slider will modify the current tempo the metronome is playing at.
 
+Try it out here: https://happy-mud-08cd7dc1e.4.azurestaticapps.net/
+
 ## Future Work
 Features planned include an updated front-end, subdivions, time signatures, gap clicks, and presets for the various songs you may need to practice regularly.
