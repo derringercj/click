@@ -1,0 +1,18 @@
+* {
+    box-sizing: border-box;
+}
+
+.hero-label {
+    font-size: 4rem;
+}
+
+.small-label {
+    font-size: 0.8rem;
+}
+
+.startbutton {
+    background-color: #E475FF;
+    color: black;
+    width: 50%;
+    height: 1.5rem;
+}

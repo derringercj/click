@@ -21,7 +21,7 @@ type StartButtonProps = {
 function TempoDisplay({tempo} : TempoDisplayProps) {
   return(
     <div>
-      <h2>{tempo} BPM</h2>
+      <h2 className="hero-label">{tempo}</h2>
     </div>
   )
 }
@@ -92,10 +92,16 @@ export default function App() {
   // Rendering complete app
   return (
     <div>
-      <h1>Click</h1>
-      <TempoDisplay tempo={tempo}/>
-      <Slider tempo={tempo} onTempoChange={handleTempoChange}/>
-      <StartButton on={status} onToggle={handleStartToggle}/>
+      <header>
+        <h3>Click</h3>
+      </header>
+      <div>
+        <h2 className="small-label">Tempo</h2>
+        <TempoDisplay tempo={tempo}/>
+        <h2 className="small-label">BPM</h2>
+        <Slider tempo={tempo} onTempoChange={handleTempoChange}/>
+        <StartButton on={status} onToggle={handleStartToggle}/>
+      </div>
     </div>
   )
 }
