@@ -10,8 +10,8 @@ export class MetronomeEngine {
 
     // Config values for metronome
     public static readonly MIN_TEMPO = 40;
-    public static readonly MAX_TEMPO = 300;
-    public static readonly DEFAULT_TEMPO = 80;
+    public static readonly MAX_TEMPO = 240;
+    public static readonly DEFAULT_TEMPO = 100;
 
     // audioCtxt is either an AudioContext or a null, but it starts as null
     private audioCtxt: AudioContext | null = null;

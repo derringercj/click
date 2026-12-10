@@ -21,7 +21,7 @@ type StartButtonProps = {
 function TempoDisplay({tempo} : TempoDisplayProps) {
   return(
     <div>
-      <h2>{tempo} BPM</h2>
+      <h2 className="hero-label">{tempo}</h2>
     </div>
   )
 }
@@ -29,17 +29,21 @@ function TempoDisplay({tempo} : TempoDisplayProps) {
 // Component to modify current tempo
 function Slider({ tempo, onTempoChange } : SliderProps) {
   return(
-    <div className="slidercontainer">
+    <div className="slider-container">
       <input type="range" min={MetronomeEngine.MIN_TEMPO} max={MetronomeEngine.MAX_TEMPO} 
       value={tempo} className="slider" id="metSlider" 
       onChange={(e) => onTempoChange(Number(e.target.value))}/>
+      <div className="slider-label-container">
+        <p className="slider-label">{MetronomeEngine.MIN_TEMPO}</p>
+        <p className="slider-label">{MetronomeEngine.MAX_TEMPO}</p>
+      </div>
     </div>
   )
 }
 
 function StartButton({ on, onToggle } : StartButtonProps) {
   return(
-    <button className="startbutton" type="button" onClick={onToggle}>
+    <button className="start-button" type="button" onClick={onToggle}>
       {on ? "Stop" : "Start"}
     </button>
   )
@@ -92,10 +96,16 @@ export default function App() {
   // Rendering complete app
   return (
     <div>
-      <h1>Click</h1>
-      <TempoDisplay tempo={tempo}/>
-      <Slider tempo={tempo} onTempoChange={handleTempoChange}/>
-      <StartButton on={status} onToggle={handleStartToggle}/>
+      <header className="header-container">
+        <h3 className="header">Click</h3>
+      </header>
+      <div className="main-container">
+        <h2 className="small-label">Tempo</h2>
+        <TempoDisplay tempo={tempo}/>
+        <h2 className="small-label">BPM</h2>
+        <Slider tempo={tempo} onTempoChange={handleTempoChange}/>
+        <StartButton on={status} onToggle={handleStartToggle}/>
+      </div>
     </div>
   )
 }
