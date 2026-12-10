@@ -80,4 +80,5 @@ input[type=range] {
     height: 2rem;
     font-family: "Inter", sans-serif;
     border-radius: 0.5rem;
+    margin-top: 0.5rem;
 }
