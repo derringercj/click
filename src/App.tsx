@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react' 
 import './App.css'
 import { MetronomeEngine } from './audio/metronomeEngine'
+import useMetronome from './hooks/useMetronome'
 
 // Strictly defining props types for components
 type SliderProps = {
@@ -50,48 +50,8 @@ function StartButton({ on, onToggle } : StartButtonProps) {
 }
 
 export default function App() {
-  // Defining state variable tempo and function to update it settempo (default value 80)
-  const [tempo, setTempo] = useState(MetronomeEngine.DEFAULT_TEMPO);
-  const [status, setStatus] = useState(false);
-  
-  // Defining ref for metronome engine. Altering ref doesn't cause re-render, which is why we use
-  // a ref and not a state
-  const engineRef = useRef<MetronomeEngine | null>(null);
-
-  useEffect(() => {
-    return () => {
-      engineRef.current?.dispose();
-    };
-  }, []);
-
-  function getEngine(): MetronomeEngine {
-    // If the ref has not been populated with an engine, create it, then return it
-    if(engineRef.current === null){
-      engineRef.current = new MetronomeEngine(tempo);
-    }
-    return engineRef.current;
-  }
-
-  function handleStartToggle(){
-    // Retrieve engine, then stop or start based on its status, then update status
-    const met = getEngine();
-    if (met.isPlaying){
-      met.stop();
-    }
-    else{
-      met.start();
-    }
-    setStatus(met.isPlaying);
-  }
-
-  function handleTempoChange(newBpm: number){
-    // Update react state with newBPM
-    setTempo(newBpm);
-    
-    // Update engine state with newBPM
-    const met = getEngine();
-    met.setTempo(newBpm);
-  }
+  // importing metronome hook and engine
+  const { tempo, isPlaying, handleTempoChange, handleStartToggle } = useMetronome();
   
   // Rendering complete app
   return (
@@ -104,7 +64,7 @@ export default function App() {
         <TempoDisplay tempo={tempo}/>
         <h2 className="small-label">BPM</h2>
         <Slider tempo={tempo} onTempoChange={handleTempoChange}/>
-        <StartButton on={status} onToggle={handleStartToggle}/>
+        <StartButton on={isPlaying} onToggle={handleStartToggle}/>
       </div>
     </div>
   )
