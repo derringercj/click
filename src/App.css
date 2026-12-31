@@ -2,8 +2,16 @@
     box-sizing: border-box;
 }
 
+.app-container {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    background-color: #111312;
+}
+
 .header-container {
-    border-bottom: 2px solid #3c3c3c;
+    border-bottom: 2px solid #17200F;
+    padding-left: 0.5rem;
     height: 6vh;
 }
 
@@ -42,6 +50,7 @@
 .hero-label {
     font-family: "Inter", sans-serif;
     font-size: 5rem;
+    color: #F2F4EF;
 }
 
 .slider-container {

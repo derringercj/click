@@ -55,7 +55,7 @@ export default function App() {
   
   // Rendering complete app
   return (
-    <div>
+    <div className="app-container">
       <header className="header-container">
         <h3 className="header">Click</h3>
       </header>
